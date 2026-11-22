@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const Main = styled.main`
 width: 100%;
 display: flex;
+flex: 1;
 flex-direction: column;
 gap: 2rem;
 
@@ -13,6 +14,7 @@ padding: 1.25rem;
 export const SectionJourney = styled.section`
 width: 100%;
 display: flex;
+flex-shrink: 0;
 flex-direction: column;
 gap: 1rem;
 
@@ -55,7 +57,9 @@ letter-spacing: 0.05em;
 export const SectionJourneyResult = styled.section`
 
 display: flex;
+flex: 1;
 flex-direction: column;
+
 gap: 1rem;
 
 `

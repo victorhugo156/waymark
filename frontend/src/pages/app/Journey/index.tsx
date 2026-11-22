@@ -21,6 +21,7 @@ import { CardJourney } from "@/components/card_journey"
 import { useSearchParams } from "react-router-dom"
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { JourneyEmptyState } from "./components/JourneyEmptyState"
 
 
 const journeySchema = z.object({
@@ -59,6 +60,8 @@ export function Journey() {
 
     const [journeys, setJourneys] = useState<Journey[]>([])
     const [error, setError] = useState<string | null>(null)
+    const [hasSearched, setHasSearched] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
 
     const [searchParams] = useSearchParams()
     const origin = searchParams.get('origin')
@@ -76,11 +79,18 @@ export function Journey() {
     })
 
     async function handleJourneySearch(data: JourneyFormSchema) {
+        setHasSearched(true)
+        setIsLoading(true)
+        setError(null)
+        setJourneys([])
+
         try {
             const response = await getJourneys(data)
             setJourneys(response.journey)
         } catch (error) {
             console.error('Failed to retrieve journeys:', error)
+        } finally {
+            setIsLoading(false)
         }
     }
 
@@ -129,32 +139,41 @@ export function Journey() {
             </SectionJourney>
 
             <SectionJourneyResult>
-                {error ? (
-                    <p role="alert">{error}</p>
-                ) : journeys ? (
-                    <>
-                        {journeys.map((journey) => {
-                            const firstLeg = journey.legs[0]
-                            const lastLeg = journey.legs.at(-1)
+                {isLoading ? (
+                    <JourneyEmptyState
+                        title="Finding your journey..."
+                        description="We're checking available public transport routes and accessibility information."
+                        isLoading
+                    />) : error ? (
+                        <JourneyEmptyState title="Unable to search journeys" description={error} />
+                    ) : journeys.length > 0 ? (
+                        <>
+                            {journeys.map((journey) => {
+                                const firstLeg = journey.legs[0]
+                                const lastLeg = journey.legs.at(-1)
 
-                            return (
-                                <ContainerJourney key={journey.id}>
-                                    <TitleJourney>
-                                        {firstLeg?.from} → {lastLeg?.to}
-                                    </TitleJourney>
+                                return (
+                                    <ContainerJourney key={journey.id}>
+                                        <TitleJourney>
+                                            {firstLeg?.from} → {lastLeg?.to}
+                                        </TitleJourney>
 
-                                    <TextJourney>
-                                        {firstLeg?.mode} → Approx {journey.totalDurationMinutes} minutes → {journey.interchanges} interchanges
-                                    </TextJourney>
+                                        <TextJourney>
+                                            {firstLeg?.mode} → Approx {journey.totalDurationMinutes} minutes → {journey.interchanges} interchanges
+                                        </TextJourney>
 
-                                    <CardJourney journey={journey} />
-                                </ContainerJourney>
-                            )
-                        })}
-                    </>
-                ) : (
-                    <p>No journey found</p>
-                )}
+                                        <CardJourney journey={journey} />
+                                    </ContainerJourney>
+                                )
+                            })}
+                        </>
+                    ) : hasSearched ? (
+                        <JourneyEmptyState title="No journeys found" description="Enter your starting point and destination to explore public transport routes and available accessibility information." />
+                    ) : (
+                        <JourneyEmptyState title="Your Journey Starts Here." description="Enter your starting point and destination to explore public transport routes and available accessibility information." />
+                    )
+
+                }
             </SectionJourneyResult>
         </Main>
     )

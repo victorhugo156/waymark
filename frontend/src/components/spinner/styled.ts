@@ -25,7 +25,7 @@ export const SpinnerCircle = styled.div`
   animation: ${rotate} 0.8s linear infinite;
 
   @media (prefers-reduced-motion: reduce) {
-    animation-duration: 1.8s;
+    animation-duration: none;
   }
 `;
 

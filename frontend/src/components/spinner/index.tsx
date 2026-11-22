@@ -6,17 +6,18 @@ import {
   
   type SpinnerProps = {
     label?: string;
+    showLabel?: boolean
   };
   
-  function Spinner({ label = 'Loading...' }: SpinnerProps) {
+  function Spinner({ label = 'Loading...', showLabel = true }: SpinnerProps) {
     return (
       <SpinnerContainer
         role="status"
-        aria-live="polite"
         aria-label={label}
       >
-        <SpinnerCircle />
+        <SpinnerCircle aria-hidden="true" />
         <SpinnerText>{label}</SpinnerText>
+        {showLabel && <SpinnerText>{label}</SpinnerText>}
       </SpinnerContainer>
     );
   }

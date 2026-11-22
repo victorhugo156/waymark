@@ -13,6 +13,7 @@ import {
   ProfileMenu,
   UserProfile,
   ProfileMenuLogout,
+  PageContent,
 } from './styles'
 import logo from '@/assets/logo.webp'
 import logo_white from '@/assets/logo_white.webp'
@@ -124,7 +125,10 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
           )}
         </NavMobile>
       </Header>
-      <Outlet />
+      <PageContent>
+        <Outlet />
+      </PageContent>
+      
       <Footer>
         <FooterContainer>
           <FooterLogo src={logo_white} alt="Logo" />

@@ -3,11 +3,21 @@ import styled from "styled-components";
 export const Container = styled.div`
 width: 100%;
 max-width: 90rem;
+min-height: 100vh;
+min-height: 100dvh;
+
 margin: 0 auto;
 
 display: flex;
 flex-direction: column;
 
+`
+
+export const PageContent = styled.div`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 `
 
 export const Header = styled.header`	
