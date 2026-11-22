@@ -33,7 +33,7 @@ interface CardPlacesProps {
         wheelchairAccessibleSeating: 'yes' | 'no' | 'unknown'
         accessibilitySource: string
         accessibilityVerified: boolean
-      }
+    }
 }
 
 export function CardPlaces({ id, image, title, description, attraction_type, rating }: CardPlacesProps) {
@@ -48,6 +48,8 @@ export function CardPlaces({ id, image, title, description, attraction_type, rat
                         src={hasImage ? image : vertical_logo}
                         alt={title}
                         $hasImage={hasImage}
+                        loading="lazy"
+                        decoding="async"
                     />
                     <NoImage $hasImage={hasImage}>
                         {hasImage ? "" : 'No image available'}
@@ -64,7 +66,7 @@ export function CardPlaces({ id, image, title, description, attraction_type, rat
                         <Title>{title}</Title>
                         <Location>{description}</Location>
                         <ButtonsContainer>
-                        <FeatureButton icon={WheelchairIcon}>View accessibility details</FeatureButton>
+                            <FeatureButton icon={WheelchairIcon}>View accessibility details</FeatureButton>
                         </ButtonsContainer>
                     </CardInfo>
 
