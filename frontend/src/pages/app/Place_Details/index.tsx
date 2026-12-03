@@ -1,7 +1,8 @@
 import { useParams, useNavigate, createSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 import {
     Container,
     PlacePhotos,
@@ -76,8 +77,6 @@ export function PlaceDetails() {
 
             try {
 
-                console.log(placeId)
-
                 if (!placeId) {
                     return console.log("invalida place ID")
                 }
@@ -102,23 +101,47 @@ export function PlaceDetails() {
     {
         if (isLoading) {
             return <Spinner label="Loading place..." />
-          } 
-          if (error) {
+        }
+        if (error) {
             return <p role="alert">{error}</p>
-          }
-          if (!place) {
+        }
+        if (!place) {
             return <h1>Place not found</h1>
-          } else {
+        } else {
             return (
                 <Container>
-
                     <PlacePhotos>
                         <CoverPhoto src={place.imageUrl} alt={place.name} />
                         <PhotoRow>
                             <PreviewPhoto src={place.imageUrl} alt="" />
                             {
                                 place.images.length > 0 ? (
-                                    <Button variant="ink" className="h-auto min-h-0 min-w-0 flex-1 self-stretch rounded-2xl">{`${place.images.length} more images`}</Button>
+                                    <Dialog>
+                                        <DialogTrigger asChild>
+                                            <Button variant="ink" className="h-auto min-h-0 min-w-0 flex-1 self-stretch rounded-2xl">{`${place.images.length} more images`}</Button>
+                                        </DialogTrigger>
+
+                                        <DialogContent>
+    
+                                            <DialogTitle>{place.name}</DialogTitle>
+
+                                            <Carousel>
+                                                <CarouselContent>
+                                                    {
+                                                        place.images.map((img)=>(
+                                                            <CarouselItem key={place._id}>
+                                                                <img src={img}/>
+                                                            </CarouselItem>
+                                                        ))
+                                                    }
+                                                </CarouselContent>
+
+                                                <CarouselPrevious />
+                                                <CarouselNext />
+                                            </Carousel>
+                                        </DialogContent>
+                                    </Dialog>
+
                                 ) : (
                                     <Button variant="ink" className="h-auto min-h-0 min-w-0 flex-1 self-stretch rounded-2xl">No images available</Button>
                                 )

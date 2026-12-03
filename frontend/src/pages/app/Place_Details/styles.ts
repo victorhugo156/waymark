@@ -47,10 +47,9 @@ object-fit: cover;
 `
 
 export const PhotoRow = styled.div`
-display: none;
+display: flex;
 
 @media (min-width: 768px) {
-    display: flex;
     width: 100%;
     gap: .5rem;
 }
