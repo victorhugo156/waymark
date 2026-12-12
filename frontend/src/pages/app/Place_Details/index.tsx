@@ -9,6 +9,8 @@ import {
     CoverPhoto,
     PhotoRow,
     PreviewPhoto,
+    GalleryItem,
+    GalleryItemImage,
     TitlePlace,
     DescriptionPlace,
     AccessibilitySection,
@@ -129,9 +131,9 @@ export function PlaceDetails() {
                                                 <CarouselContent>
                                                     {
                                                         place.images.map((img)=>(
-                                                            <CarouselItem key={place._id}>
-                                                                <img src={img}/>
-                                                            </CarouselItem>
+                                                            <GalleryItem key={place._id}>
+                                                                <GalleryItemImage src={img}/>
+                                                            </GalleryItem>
                                                         ))
                                                     }
                                                 </CarouselContent>

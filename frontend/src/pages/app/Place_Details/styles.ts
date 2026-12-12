@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { CarouselItem } from "@/components/ui/carousel";
+
 
 export const Container = styled.div`
 width: 100%;
@@ -77,6 +79,24 @@ border-radius: 1rem;
     min-height: 0;
     height: auto;
 }
+
+`
+
+
+export const GalleryItem = styled(CarouselItem)`
+display: flex;
+  align-items: center;
+  justify-content: center;
+
+
+`
+
+export const GalleryItemImage = styled.img`
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 0.75rem;
 
 `
 
