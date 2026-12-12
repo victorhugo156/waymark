@@ -97,6 +97,7 @@ color: ${props => props.theme.colors.muted};
 font-size: 2rem;
 font-weight: 700;
 letter-spacing: 0.05em;
+overflow-wrap: anywhere;
 
 @media (min-width: 1280px) {
   font-size: ${props => props.theme.fontSizes["4xl"]};
@@ -120,14 +121,38 @@ line-height: 1.5;
 
 `
 
+export const HeroLabel = styled.label`
+color: ${props => props.theme.colors.muted};
+font-size: ${props => props.theme.fontSizes.sm};
+font-weight: ${props => props.theme.fontWeights.semibold};
+letter-spacing: 0.05em;
+`
+
 export const ActionContainer = styled.form`
 width: 100%;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 1rem;
+`
+
+export const SearchActions = styled.div`
+width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: 1rem;
 
 @media (min-width: 768px) {
   flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+
+  > div {
+    flex: 1 1 12rem;
+    width: auto;
+    min-width: 0;
+  }
 }
 
 `
@@ -164,7 +189,9 @@ text-transform: uppercase;
 
 export const ContainerToggleGroupCategories = styled.div`
 width: 100%;
+min-width: 0;
 display: flex;
+flex-wrap: wrap;
 gap: 1rem;
 
 @media (min-width: 768px) {
@@ -213,6 +240,7 @@ line-height: 1.5;
 
 export const Cards = styled.ul`
 width: 100%;
+min-width: 0;
 display: grid;
 flex-direction: column;
 gap: 1rem;
@@ -268,6 +296,7 @@ line-height: 1.5;
 
 export const ContainerJourneyForm = styled.form`
 width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: 1rem;
@@ -275,8 +304,20 @@ gap: 1rem;
 
 @media (min-width: 1024px) {
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem 1.5rem;
+
+  input {
+    flex: 1 1 12rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  button {
+    flex: 1 1 12rem;
+    max-width: 100%;
+  }
 }
 
 

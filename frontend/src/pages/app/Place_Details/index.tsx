@@ -10,7 +10,6 @@ import {
 import {
   Carousel,
   CarouselContent,
-  CarouselItem,
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";

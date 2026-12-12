@@ -28,21 +28,33 @@ font-weight: ${props => props.theme.fontWeights.extrabold};
 
 export const Form = styled.form`
 width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: 1rem;
 
 @media (min-width: 1024px) {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: end;
+
+    button {
+        flex: 1 1 12rem;
+        max-width: 100%;
+    }
 }
 
 `
 
 export const Field = styled.div`
 width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
+
+@media (min-width: 1024px) {
+    flex: 1 1 12rem;
+}
 `
 
 export const Label = styled.label`

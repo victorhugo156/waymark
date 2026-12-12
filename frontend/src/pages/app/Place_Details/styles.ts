@@ -4,6 +4,7 @@ import { CarouselItem } from "@/components/ui/carousel";
 
 export const Container = styled.div`
 width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: .5rem;
@@ -14,6 +15,7 @@ padding: 1.25rem;
 
 export const PlacePhotos = styled.div`
 width: 100%;
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: .5rem;
@@ -29,6 +31,8 @@ align-items: stretch;
 `
 
 export const CoverPhoto = styled.img`
+width: 100%;
+max-width: 100%;
 border-radius: 1rem;
 
 object-fit: cover;
@@ -50,6 +54,9 @@ object-fit: cover;
 
 export const PhotoRow = styled.div`
 display: flex;
+width: 100%;
+min-width: 0;
+gap: .5rem;
 
 @media (min-width: 768px) {
     width: 100%;
@@ -102,6 +109,8 @@ export const GalleryItemImage = styled.img`
 
 
 export const TitlePlace = styled.h1`
+min-width: 0;
+overflow-wrap: break-word;
 
 font-size: ${({ theme }) => theme.fontSizes["2xl"]};
 font-weight: ${({ theme }) => theme.fontWeights.extrabold};
@@ -111,6 +120,8 @@ color: ${({ theme }) => theme.colors.foreground};
 `
 
 export const DescriptionPlace = styled.p`
+min-width: 0;
+overflow-wrap: break-word;
 
 font-size: ${({ theme }) => theme.fontSizes.base};
 color: ${({ theme }) => theme.colors.mutedForeground};
@@ -122,6 +133,7 @@ export const AccessibilitySection = styled.div`
 display: flex;
 flex-direction: column;
 gap: 1rem;
+min-width: 0;
 `
 
 export const AccessibilityPlaceDescriptionMobile = styled.div`
@@ -155,6 +167,7 @@ background-color: ${({ theme }) => theme.colors.foreground};
 display: flex;
 flex-direction: column;
 gap: 1rem;
+min-width: 0;
 
 padding: 1.25rem;
 
@@ -164,15 +177,29 @@ border-radius: 1rem;
 
 export const HeaderAccessibilityInfo = styled.div`
 display: flex;
+flex-direction: column;
+flex-wrap: wrap;
+align-items: flex-start;
 gap: 1rem;
+min-width: 0;
+
+> span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: ${({ theme }) => theme.colors.background};
+}
 
 @media (min-width: 768px) {
+    flex-direction: row;
     justify-content: space-between;
+    align-items: center;
 }
 
 `
 
 export const TitleAccessibilityInfo = styled.h2`
+min-width: 0;
+overflow-wrap: break-word;
 font-size: ${({ theme }) => theme.fontSizes.xl};
 font-weight: ${({ theme }) => theme.fontWeights.extrabold};
 color: ${({ theme }) => theme.colors.background};
@@ -201,6 +228,8 @@ export const AccessibilityInfoContentItem = styled.li`
 font-size: ${({ theme }) => theme.fontSizes.base};
 font-weight: ${({ theme }) => theme.fontWeights.semibold};
 color: ${({ theme }) => theme.colors.primary};
+overflow-wrap: break-word;
+min-width: 0;
 `
 
 

@@ -22,27 +22,29 @@ export const PageContent = styled.div`
 
 export const Header = styled.header`	
 width: 100%;
+min-width: 0;
 
 display: flex;
 justify-content: space-between;
 align-items: center;  
-flex-wrap: nowrap;
-gap: 1rem;
+flex-wrap: wrap;
+gap: min(1rem, 16px);
 
-padding: 1.5rem;
+padding: min(1.5rem, 24px);
 `
 
 export const Logo = styled.img`
-width: 9.25rem;
-height: 2.25rem;
+width: min(9.25rem, 148px);
+height: auto;
+max-height: 36px;
+object-fit: contain;
 `
 
 export const NavMobile = styled.nav`
-height:.75rem;
-
 display: flex;
-gap: .5rem;
+gap: min(0.5rem, 8px);
 align-items: center;
+flex-shrink: 0;
 `
 
 export const ContainerLogout = styled.div`
@@ -69,8 +71,8 @@ export const UserProfile = styled.button`
   align-items: center;
   justify-content: center;
 
-  width: 48px;
-  height: 48px;
+  width: min(3rem, 48px);
+  height: min(3rem, 48px);
   padding: 0;
 
   background-color: #111;
@@ -103,7 +105,8 @@ export const ProfileMenu = styled.div`
   display: flex;
   flex-direction: column;
 
-  min-width: 200px;
+  min-width: min(12.5rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
   padding: 1rem;
 
   background-color: #fff;
@@ -153,9 +156,11 @@ display: none;
   /* tablet — show Explore, Map, Journeys, Community in a row */
   display: flex;
   flex: 1;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 1rem;
-
+  min-width: 0;
 }
 
 
@@ -173,9 +178,11 @@ display: none;
 export const Footer = styled.footer`
 background-color: ${({ theme }) => theme.colors.foreground};
 width: 100%;
+min-width: 0;
 
 display: flex;
 flex-direction: column;
+flex-wrap: wrap;
 gap: 1.5rem;
 
 padding: 1.75rem;
@@ -184,22 +191,23 @@ padding: 1.75rem;
 @media (min-width: 1024px) {
   flex-direction: row;
   justify-content: space-between;
-
+  align-items: flex-start;
 }
-
 
 `
 
 export const FooterLogo = styled(Logo)`
-width: 8.25rem;
+width: min(8.25rem, 132px);
 height: auto;
+max-height: none;
 
 `
 
 export const FooterContainer = styled.div`
 max-width: 22.5rem;
+min-width: 0;
 display: flex;
-flex: 1;
+flex: 1 1 16rem;
 flex-direction: column;
 gap: 1rem;
 
@@ -213,22 +221,29 @@ white-space: pre-wrap;
 line-height: 1.5;
 }
 
-@media (min-width: 768px) {
-width: 50%;
-
-}
-
 `
 
 export const FooterLinksContainer = styled.nav`
 display: flex;
+flex-wrap: wrap;
 justify-content: flex-start;
+align-items: flex-start;
 gap: 2rem;
+min-width: 0;
+width: 100%;
+
+@media (min-width: 1024px) {
+  width: auto;
+  flex: 1 1 20rem;
+}
 `
 export const FooterLinks = styled.ul`
 display: flex;
 flex-direction: column;
+flex: 1 1 8rem;
 gap: .1rem;
+min-width: 0;
+max-width: 100%;
 
 p {
 font-size: ${({ theme }) => theme.fontSizes.xs};
@@ -241,6 +256,7 @@ letter-spacing: 0.15rem;
 li {
 color: ${({ theme }) => theme.colors.background};
 font-size: ${({ theme }) => theme.fontSizes.xs};
+overflow-wrap: anywhere;
 
 list-style: none;
 

@@ -18,6 +18,8 @@ import {
   HeroTitle,
   HeroDescription,
   ActionContainer,
+  SearchActions,
+  HeroLabel,
   Main,
   CategoriesSection,
   CategoriesTitle,
@@ -127,8 +129,11 @@ export function Home() {
           </Content>
 
           <ActionContainer onSubmit={handleExplore}>
-            <InputSearch icon={MagnifyingGlassIcon} id="search" placeholder="Search for a place" type="text" value={search} name="search" autoComplete="off" onChange={(event) => setSearch(event.target.value)} />
-            <Button type="submit">Explore</Button>
+            <HeroLabel htmlFor="search">Search for a place</HeroLabel>
+            <SearchActions>
+              <InputSearch icon={MagnifyingGlassIcon} id="search" placeholder="Place name" type="text" value={search} name="search" autoComplete="off" onChange={(event) => setSearch(event.target.value)} />
+              <Button type="submit">Explore</Button>
+            </SearchActions>
           </ActionContainer>
         </HeroContent>
       </HeroSection>

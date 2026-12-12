@@ -50,6 +50,7 @@ padding: 0.5rem;
 
 export const ContainerCardDescription = styled.div`
 width: 100%;
+min-width: 0;
 display: flex;
 flex: 1;
 flex-direction: column;
@@ -108,6 +109,7 @@ font-weight: ${props => props.theme.fontWeights.bold};
 color: ${props => props.theme.colors.foreground};
 line-height: 1.2;
 letter-spacing: 0.05em;
+overflow-wrap: anywhere;
 
 @media (min-width: 768px) {
   font-size: ${props => props.theme.fontSizes.xl};
