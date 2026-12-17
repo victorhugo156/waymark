@@ -6,6 +6,7 @@ import './index.css'
 import { GlobalStyle } from './styles/global.ts'
 import { defaultTheme } from './styles/themes/default.ts'
 import { AuthContextProvider } from './contexts/AuthContext.tsx'
+import { AccessibilityPreferencesProvider } from './contexts/Accessibility.tsx'
 
 
 createRoot(document.getElementById('root')!).render(
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider theme={defaultTheme}>
       <GlobalStyle />
       <AuthContextProvider>
-        <App />
+        <AccessibilityPreferencesProvider>
+          <App />
+        </AccessibilityPreferencesProvider>
       </AuthContextProvider>
     </ThemeProvider>
   </StrictMode>,
