@@ -1,4 +1,5 @@
 import styled from "styled-components";
+export { PlaceCards as Cards } from "@/components/card_places/styles";
 
 export const Container = styled.div`
 width: 100%;
@@ -18,6 +19,12 @@ flex-direction: column;
 
 @media (min-width: 1024px) {
   flex-direction: row-reverse;
+  flex-wrap: wrap;
+
+  > div {
+    flex: 1 1 24rem;
+    min-width: 0;
+  }
 }
 
 `
@@ -236,26 +243,6 @@ font-size: ${props => props.theme.fontSizes.sm};
 font-weight: ${props => props.theme.fontWeights.medium};
 line-height: 1.5;
 
-`
-
-export const Cards = styled.ul`
-width: 100%;
-min-width: 0;
-display: grid;
-flex-direction: column;
-gap: 1rem;
-
-@media (min-width: 768px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (min-width: 1024px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (min-width: 1280px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 `
 
 export const JourneySection = styled.section`

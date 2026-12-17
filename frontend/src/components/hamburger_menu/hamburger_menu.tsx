@@ -10,18 +10,8 @@ export function HamburgerMenu() {
     const menuRef = useRef<HTMLDivElement>(null)
 
     function toggleMenu() {
-        console.log('toggleMenu');
-        setIsOpen(!isOpen);
+        setIsOpen((open) => !open);
     }
-
-
-    useEffect(() => {
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-
-        return () => {
-            document.body.style.overflow = '';
-        }
-    }, [isOpen]);
 
     useEffect(() => {
         if (!isOpen) return
@@ -60,13 +50,15 @@ export function HamburgerMenu() {
       }, [isOpen])
 
     return (
-        <div ref={menuRef}>
+        <div ref={menuRef} onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+        }}>
             <HamburgerMenuButton ref={menuButtonRef} type="button" onClick={toggleMenu} aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isOpen} aria-controls="mobile-navigation">
                 {isOpen ? <XIcon size={24} aria-hidden="true" /> : <ListIcon size={24} aria-hidden="true" />}
             </HamburgerMenuButton>
 
             {isOpen && (
-                <NavMenu id="mobile-navigation" $isOpen={isOpen}>
+                <NavMenu id="mobile-navigation">
                     <NavItem>
                         <Link to="/explore" onClick={toggleMenu}>Explore</Link>
                     </NavItem>

@@ -8,6 +8,7 @@ flex-direction: column;
 gap: 2rem;
 
 padding: 1.25rem;
+padding-inline: min(1.25rem, 20px);
 
 `
 

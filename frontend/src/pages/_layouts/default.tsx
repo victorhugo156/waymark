@@ -83,10 +83,10 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
     <Container>
       <Header>
         <Link to="/">
-          <Logo src={logo} alt="Logo" />
+          <Logo src={logo} alt="Waymark home" />
         </Link>
 
-        <NavDesktop>
+        <NavDesktop aria-label="Main navigation">
           <Link to="/explore">Explore</Link>
           <Link to="/map">Map</Link>
           <Link to="/journey">Journeys</Link>
@@ -94,7 +94,7 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
 
         </NavDesktop>
 
-        <NavMobile>
+        <NavMobile aria-label="Navigation and account controls">
           <HamburgerMenu />
 
           <AddPlaceButton>
@@ -102,7 +102,9 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
           </AddPlaceButton>
 
           {!isAuthLoading && isAuthenticated && user && (
-            <ContainerProfileMenu ref={profileMenuRef}>
+            <ContainerProfileMenu ref={profileMenuRef} onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIsProfileMenuOpen(false)
+            }}>
               <UserProfile
               ref={profileButtonRef}
                 type="button"
@@ -135,11 +137,11 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
           <p>Discover Sydney with access information you can trust. Community-verified, never clinical.</p>
         </FooterContainer>
 
-        <FooterLinksContainer>
+        <FooterLinksContainer aria-label="Footer navigation">
           <FooterLinks>
             <p>EXPLORE</p>
             <li><Link to="/explore">Places</Link></li>
-            <li><Link to="/map'">Map</Link></li>
+            <li><Link to="/map">Map</Link></li>
             <li><Link to="/journey">Journeys</Link></li>
           </FooterLinks>
           <FooterLinks>

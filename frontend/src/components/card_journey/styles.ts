@@ -6,7 +6,7 @@ width: 100%;
 margin-top: 1rem;
 margin-bottom: .5rem;
 
-padding: 1.5rem;
+padding: min(1.5rem, 24px);
 
 border-radius: 1rem;
 border: 1px solid ${props => props.theme.colors.border};
@@ -15,7 +15,8 @@ border: 1px solid ${props => props.theme.colors.border};
 
 export const ContainerStepsJourney = styled.div`
 display: flex;
-gap: 1rem;
+flex-wrap: wrap;
+gap: min(1rem, 16px);
 
 `
 
@@ -46,7 +47,10 @@ line-height: 1;
 `
 
 export const StepJourneyDescription = styled.div`
-width: 100%;
+/* Keep a readable text column, or place it below the step number. */
+flex: 1 1 9.75rem;
+min-width: 0;
+overflow-wrap: anywhere;
 
 display: flex;
 flex-direction: column;

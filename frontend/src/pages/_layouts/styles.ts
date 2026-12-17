@@ -23,6 +23,7 @@ export const PageContent = styled.div`
 export const Header = styled.header`	
 width: 100%;
 min-width: 0;
+position: relative;
 
 display: flex;
 justify-content: space-between;
@@ -45,6 +46,7 @@ display: flex;
 gap: min(0.5rem, 8px);
 align-items: center;
 flex-shrink: 0;
+margin-inline-start: auto;
 `
 
 export const ContainerLogout = styled.div`
@@ -71,9 +73,10 @@ export const UserProfile = styled.button`
   align-items: center;
   justify-content: center;
 
-  width: min(3rem, 48px);
-  height: min(3rem, 48px);
-  padding: 0;
+  min-width: min(3rem, 48px);
+  min-height: min(3rem, 48px);
+  aspect-ratio: 1;
+  padding: 0 0.25em;
 
   background-color: #111;
   color: #fbc400;
@@ -139,6 +142,10 @@ export const ProfileMenuLogout = styled.button`
 
   cursor: pointer;
 
+  svg {
+    flex-shrink: 0;
+  }
+
   &:hover {
     color: #666;
   }
@@ -185,7 +192,11 @@ flex-direction: column;
 flex-wrap: wrap;
 gap: 1.5rem;
 
-padding: 1.75rem;
+padding: min(1.75rem, 28px);
+
+a:focus-visible {
+  outline-color: ${({ theme }) => theme.colors.background};
+}
 
 
 @media (min-width: 1024px) {
@@ -207,7 +218,7 @@ export const FooterContainer = styled.div`
 max-width: 22.5rem;
 min-width: 0;
 display: flex;
-flex: 1 1 16rem;
+flex: 1 1 min(16rem, 256px);
 flex-direction: column;
 gap: 1rem;
 
@@ -219,6 +230,10 @@ color: ${({ theme }) => theme.colors.background};
 white-space: pre-wrap;
 
 line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  flex-basis: 16rem;
 }
 
 `

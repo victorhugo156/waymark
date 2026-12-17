@@ -1,6 +1,22 @@
 import styled from "styled-components";
 
-export const Container = styled.div`
+export const PlaceCards = styled.ul`
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    /* Fit up to three cards, but give each at least 14rem when space allows. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, max(14rem, calc((100% - 2rem) / 3))), 1fr)
+    );
+  }
+`
+
+export const Container = styled.li`
 width: 100%;
 min-width: 0;
 
@@ -19,14 +35,14 @@ a {
 `
 
 
-export const ContainerImage = styled.div`
+export const ContainerImage = styled.div<{ $hasImage: boolean }>`
 display: flex;
 flex-direction: column;
 justify-content: center;
 align-items: center;
 
 aspect-ratio: 16 / 9;
-overflow: hidden;
+${({ $hasImage }) => $hasImage ? 'overflow: hidden;' : 'min-height: min-content;'}
 
 background-color: ${props => props.theme.colors.muted};
 border-radius: 1rem;

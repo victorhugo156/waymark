@@ -124,10 +124,10 @@ export function PlaceDetails() {
                     >{`${place.images.length} more images`}</Button>
                   </DialogTrigger>
 
-                  <DialogContent className="w-[95vw] sm:max-w-3xl">
-                    <DialogTitle>{place.name}</DialogTitle>
+                  <DialogContent className="max-h-[calc(100dvh-1rem)] w-[95vw] grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-3xl">
+                    <DialogTitle className="pr-[max(56px,2rem)] leading-tight">{place.name}</DialogTitle>
 
-                    <Carousel>
+                    <Carousel className="sm:mx-10">
                       <CarouselContent>
                         {place.images.map((img) => (
                           <GalleryItem key={img}>
@@ -138,17 +138,18 @@ export function PlaceDetails() {
                         ))}
                       </CarouselContent>
 
-                      <CarouselPrevious className="left-2 sm:-left-12" />
-                      <CarouselNext className="right-2 sm:-right-12" />
+                      <CarouselPrevious className="left-2 min-h-[44px] min-w-[44px] sm:-left-10" />
+                      <CarouselNext className="right-2 min-h-[44px] min-w-[44px] sm:-right-10" />
                     </Carousel>
                   </DialogContent>
                 </Dialog>
               ) : (
                 <Button
+                  asChild
                   variant="ink"
                   className="h-auto min-h-0 min-w-0 flex-1 self-stretch rounded-2xl"
                 >
-                  No images available
+                  <span>No images available</span>
                 </Button>
               )}
             </PhotoRow>

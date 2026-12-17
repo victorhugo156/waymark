@@ -43,7 +43,7 @@ export function CardPlaces({ id, image, title, description, attraction_type, rat
         <Container>
             <Link to={`/places/${id}`}>
 
-                <ContainerImage>
+                <ContainerImage $hasImage={hasImage}>
                     <Image
                         src={hasImage ? image : vertical_logo}
                         alt={title}

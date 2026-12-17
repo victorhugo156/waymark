@@ -30,6 +30,7 @@ export const SpinnerCircle = styled.div`
 `;
 
 export const SpinnerText = styled.span`
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.fontSizes.xs};
   color: #2d2d2d;
+  text-align: center;
 `;

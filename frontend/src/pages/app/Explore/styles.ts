@@ -1,4 +1,5 @@
 import styled from "styled-components";
+export { PlaceCards as Cards } from "@/components/card_places/styles";
 
 export const Main = styled.main`
 width: 100%;
@@ -49,23 +50,4 @@ gap: 1rem;
 export const FiltersTitle = styled.h2``
 
 export const FiltersContainer = styled.div``
-
-export const Cards = styled.ul`
-width: 100%;
-display: grid;
-flex-direction: column;
-gap: 1rem;
-
-@media (min-width: 768px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (min-width: 1024px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (min-width: 1280px) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-`
 

@@ -16,10 +16,10 @@ cursor: pointer;
 
 `
 
-export const NavMenu = styled.ul<{ $isOpen: boolean }>`
+export const NavMenu = styled.ul`
 background-color: ${({ theme }) => theme.colors.background};
-position: fixed;
-top: 4.75rem;
+position: absolute;
+top: 100%;
 right: 0;
 width: min(16rem, 85vw);
 max-width: 100%;
@@ -31,20 +31,24 @@ flex-direction: column;
 justify-content: center;
 align-items: stretch;
 
-transform: ${({ $isOpen }) => ($isOpen ? 'translateX(0)' : 'translateX(100%)')};
-
-transition: transform 0.3s ease-in-out;
-
 z-index: 2;
+
+@media (min-width: 768px) {
+  display: none;
+}
 `
 export const NavItem = styled.li`
-padding-top: 10px;
-padding-bottom: 10px;
 color: ${({ theme }) => theme.colors.foreground};
-text-decoration: none;
 font-size: 1rem;
 font-weight: 500;
 overflow-wrap: anywhere;
+
+a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 10px;
+}
 `
 
 export const ContainerLogout = styled.div`

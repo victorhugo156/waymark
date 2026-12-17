@@ -10,7 +10,7 @@ display: flex;
 
 input {
     background-color: ${props => props.theme.colors.background};
-    padding-left: 2.75rem;
+    padding-left: min(2.75rem, 44px);
     min-width: 0;
   }
 

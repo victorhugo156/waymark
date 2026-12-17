@@ -53,7 +53,8 @@ object-fit: cover;
 `
 
 export const PhotoRow = styled.div`
-display: flex;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
 width: 100%;
 min-width: 0;
 gap: .5rem;
@@ -64,6 +65,7 @@ gap: .5rem;
 }
 
 @media (min-width: 1024px) {
+    display: flex;
     flex: 1;
     min-width: 0;
     width: auto;

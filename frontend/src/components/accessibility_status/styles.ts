@@ -2,14 +2,17 @@ import styled from 'styled-components'
 
 type AccessibilityValue = 'yes' | 'no' | 'unknown'
 
-export const Container = styled.div`
+export const Container = styled.li`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
 
   @media (min-width: 768px) {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
   }
@@ -23,13 +26,18 @@ export const Label = styled.span`
 export const StatusBadge = styled.span<{ $status: AccessibilityValue }>`
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  max-width: 100%;
+  gap: min(0.375rem, 6px);
 
-  padding: 0.25rem 0.625rem;
+  padding: 0.25rem min(0.625rem, 10px);
   border-radius: 0.5rem;
 
   font-size: ${({ theme }) => theme.fontSizes.xs};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
+
+  svg {
+    flex-shrink: 0;
+  }
 
   color: ${({ $status, theme }) =>
         $status === 'yes'

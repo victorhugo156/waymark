@@ -73,7 +73,7 @@ export function Explore() {
       <ExploreContainer>
         <Title>Explore Sydney</Title>
         <ActionContainer  as="form" onSubmit={(event) => event.preventDefault()}>
-          <InputSearch icon={MagnifyingGlassIcon} id="search" placeholder="Search for a place" type="text" value={search} name="search" autoComplete="off" onChange={(event) => setSearch(event.target.value)} />
+          <InputSearch icon={MagnifyingGlassIcon} id="search" aria-label="Search for a place" placeholder="Place name" type="text" value={search} name="search" autoComplete="off" onChange={(event) => setSearch(event.target.value)} />
         </ActionContainer>
       </ExploreContainer>
 

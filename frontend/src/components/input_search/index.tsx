@@ -1,17 +1,11 @@
 import { SearchIcon, InputContainer } from './styles'
 import type { Icon } from '@phosphor-icons/react'
 import { Input } from '@/components/inputs/input'
+import type { ComponentProps } from 'react'
 
 
-interface InputSearchProps {
-  id: string
+interface InputSearchProps extends ComponentProps<typeof Input> {
   icon: Icon
-  placeholder: string
-  type: string
-  value: string
-  name: string
-  autoComplete: string
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 export function InputSearch({ icon: Icon, ...InputProps }: InputSearchProps) {

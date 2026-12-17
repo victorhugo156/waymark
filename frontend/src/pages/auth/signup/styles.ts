@@ -22,16 +22,16 @@ display: flex;
 flex-direction: column;
 gap: 1rem;
 
-padding: 1.5rem;
+padding: min(1.5rem, 24px);
 
 @media (min-width: 768px) {
     justify-content: space-between;
-    padding: 2rem;
+    padding: min(2rem, 32px);
 }
 
 @media (min-width: 1024px) {
     justify-content: space-between;
-    padding: 1.5rem;
+    padding: min(1.5rem, 24px);
 }
     
 `
@@ -41,7 +41,7 @@ flex-direction: column;
 gap: 1rem;
 `
 export const Logo = styled.img`
-width: 9.43rem;
+width: min(9.43rem, 151px);
 height: auto;
 `
 
@@ -108,15 +108,15 @@ justify-content: flex-end;
 flex-direction: column;
 gap: 1rem;
 
-padding: 1.5rem;
+padding: min(1.5rem, 24px);
 
 @media (min-width: 768px) {
- padding: 1.5rem 5rem
+ padding: 1.5rem min(5rem, 80px);
 }
 
 @media (min-width: 1024px) {
     justify-content: center;
-    padding: 5rem;
+    padding: min(5rem, 80px);
 }
 
 @media (min-width: 1280px) {

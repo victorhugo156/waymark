@@ -58,7 +58,7 @@ export const Eyebrow = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.xxs};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
   letter-spacing: ${({ theme }) => theme.letterSpacings.caps};
-  line-height: ${({ theme }) => theme.lineHeights.tight};
+  line-height: 1.67;
   text-transform: uppercase;
 
   @media (min-width: 768px) {
