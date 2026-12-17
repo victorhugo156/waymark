@@ -13,22 +13,20 @@ import journeysRouter from './routes/journeys'
 const app = express()
 const port = Number(process.env.PORT) || 8000
 
+const isProduction = process.env.NODE_ENV === 'production'
+
+const mongoUri = isProduction
+  ? process.env.MONGO_URI
+  : process.env.MONGO_URI_LOCAL
 
 async function connectToMongoDB() {
 
-  if(!process.env.MONGO_URI){
-    throw new Error("Missing MONGO_URI environment variable")
+  if (!mongoUri) {
+    throw new Error('MongoDB connection string is missing')
   }
-    await mongoose.connect(process.env.MONGO_URI)
+    await mongoose.connect(mongoUri)
 }
 
-connectToMongoDB()
-.then(() => {
-  console.log('Connected to MongoDB')
-})
-.catch((err) => {
-  console.log(`Error connecting to MongoDB: ${err}`)
-})
 
 app.use(cors(
   {
@@ -47,6 +45,19 @@ app.use('/', AuthMiddleware)
 
 app.use(errorHandler)
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`)
-})
+async function startServer() {
+  try {
+    await connectToMongoDB()
+
+    console.log('Connected to MongoDB')
+
+    app.listen(port, () => {
+      console.log(`Server is running on port ${port}`)
+    })
+  } catch (error) {
+    console.error('Failed to start server:', error)
+    process.exit(1)
+  }
+}
+
+void startServer()
