@@ -24,6 +24,7 @@ import { useContext, useState, useRef, useEffect } from 'react'
 import { AuthContext } from '@/contexts/AuthContext'
 import { getInitials } from '@/utils/getInitials'
 import { SignOutIcon } from '@phosphor-icons/react'
+import { AccessibilityWidget } from '@/components/accessibility_widget/AccessibilityWidget'
 
 export function DefaultLayout() {
   const { user, isAuthenticated, isAuthLoading, ContextLogout } = useContext(AuthContext)
@@ -129,6 +130,7 @@ const profileButtonRef = useRef<HTMLButtonElement>(null)
       </Header>
       <PageContent>
         <Outlet />
+        <AccessibilityWidget />
       </PageContent>
       
       <Footer>
