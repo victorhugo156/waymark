@@ -4,6 +4,7 @@ interface Preferences{
   fontScale: number
   increaseFontScale: ()=> void
   decreaseFontScale: ()=> void
+  resetFontScale: ()=> void
 }
 
 interface userPreferences{
@@ -54,6 +55,9 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
     return nextScale
     })
   }
+  function resetFontScale(){
+    setFontScale(100)
+  }
 
 
   useEffect(() => {
@@ -69,7 +73,7 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
 
   return(
-    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale}}>
+    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale}}>
       {children}
     </AccessibilityPreferencesContext.Provider>
   )

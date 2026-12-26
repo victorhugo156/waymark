@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { AccessibilityPreferencesContext } from '@/contexts/Accessibility'
 import {
   Popover,
   PopoverTrigger,
@@ -33,6 +35,8 @@ import { WheelchairIcon, XIcon, PlusIcon, MinusIcon, TextAaIcon, ArrowClockwiseI
 
 
 export function AccessibilityWidget() {
+
+  const {fontScale, decreaseFontScale, increaseFontScale, resetFontScale} = useContext(AccessibilityPreferencesContext)
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -60,14 +64,14 @@ export function AccessibilityWidget() {
             <PopoverControlFontSize>
               <PopoverControlTitle>FONT SIZE</PopoverControlTitle>
               <PopoverControlFontSizeAction>
-                <Button variant="outline" className="flex-nowrap px-2" aria-label="Increase font size">
+                <Button onClick={increaseFontScale} variant="outline" className="flex-nowrap px-2" aria-label="Increase font size">
                   A
                   <PlusIcon aria-hidden="true" size={24} />
                 </Button>
-                <Button className="px-2" aria-label="Default font size">
+                <Button onClick={resetFontScale} className="px-2" aria-label="Default font size">
                   DEFAULT
                 </Button>
-                <Button variant="outline" className="flex-nowrap px-2" aria-label="Decrease font size">
+                <Button onClick={decreaseFontScale} variant="outline" className="flex-nowrap px-2" aria-label="Decrease font size">
                   A
                   <MinusIcon aria-hidden="true" size={24} />
                 </Button>

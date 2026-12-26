@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import heroImage from '@/assets/hero_banner_opera_house.webp'
 import { InputSearch } from '@/components/input_search'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CardPlaces } from '@/components/card_places'
 import Spinner from "@/components/spinner";
@@ -69,8 +69,6 @@ export function Home() {
   const [places, setPlaces] = useState<Place[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
-  const {fontScale, decreaseFontScale, increaseFontScale} = useContext(AccessibilityPreferencesContext)
 
 
 
@@ -144,9 +142,6 @@ export function Home() {
       </HeroSection>
 
       <Main>
-
-        <Button onClick={increaseFontScale}>Increase</Button>
-        <Button onClick={decreaseFontScale}>Decrease</Button>
 
         <CategoriesSection>
           <CategoriesTitle id="categories">Explore by Categories</CategoriesTitle>
