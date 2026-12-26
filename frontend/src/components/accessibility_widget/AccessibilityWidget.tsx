@@ -6,6 +6,7 @@ import {
 import { RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@radix-ui/react-label'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 
 import {
   PopoverContainer,
@@ -21,8 +22,14 @@ import {
   PopoverControlFontSizeAction,
   ControlContrastActionContainer,
   ContainerSymbol,
+  PopoverSwitchControls,
+  PopoverSwitchContainer,
+  SwitchTitleContainer,
+  SwitchTitle,
+  Description,
 } from './styles';
-import { WheelchairIcon, XIcon, PlusIcon, MinusIcon, TextAaIcon } from '@phosphor-icons/react';
+import { WheelchairIcon, XIcon, PlusIcon, MinusIcon, TextAaIcon, ArrowClockwiseIcon } from '@phosphor-icons/react';
+
 
 
 export function AccessibilityWidget() {
@@ -87,7 +94,32 @@ export function AccessibilityWidget() {
                 </ControlContrastActionContainer>
               </PopoverControlContrastAction>
             </PopoverControlContrast>
+
+            <PopoverSwitchControls>
+              <PopoverSwitchContainer>
+                <SwitchTitleContainer>
+                  <SwitchTitle htmlFor="text-spacing">TEXT SPACING</SwitchTitle>
+                  <Description>Increase spacing for easier reading.</Description>
+                </SwitchTitleContainer>
+
+                <Switch id="text-spacing" />
+              </PopoverSwitchContainer>
+
+              <PopoverSwitchContainer>
+                <SwitchTitleContainer>
+                  <SwitchTitle htmlFor="text-spacing">Underline Links</SwitchTitle>
+                  <Description>Make clickable text easier to identify.</Description>
+                </SwitchTitleContainer>
+
+                <Switch id="text-spacing" />
+              </PopoverSwitchContainer>
+            </PopoverSwitchControls>
           </PopoverControls>
+
+          <Button variant="default" className="w-full gap-3 bg-foreground text-background">
+            <ArrowClockwiseIcon name="reset" />
+            Reset accessibility settings
+          </Button>
         </PopoverContainer>
 
       </PopoverContent>

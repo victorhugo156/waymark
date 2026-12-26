@@ -107,3 +107,40 @@ justify-content: center;
 
 
 `
+
+export const PopoverSwitchControls = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+
+export const PopoverSwitchContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+`;
+
+
+export const SwitchTitleContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const SwitchTitle = styled.label`
+  font-size: ${props => props.theme.fontSizes.sm};
+  font-weight: ${props => props.theme.fontWeights.bold};
+  color: ${props => props.theme.colors.foreground};
+`;
+
+export const Description = styled.p`
+  font-size: ${props => props.theme.fontSizes.sm};
+  font-weight: ${props => props.theme.fontWeights.regular};
+  color: ${props => props.theme.colors.foreground};
+`;
+
+export const ToggleControl = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+`;
