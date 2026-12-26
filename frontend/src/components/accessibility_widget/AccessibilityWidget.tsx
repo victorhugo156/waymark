@@ -36,7 +36,7 @@ export function AccessibilityWidget() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button className="fixed bottom-10 right-5 z-50 size-18 rounded-full p-0 md:right-8 lg:right-12 xl:right-95" aria-label="Open accessibility controls">
+        <Button className="fixed bottom-10 right-5 z-50 size-18 rounded-full p-0 md:right-8 lg:right-12 xl:right-[max(2rem,calc((100vw-90rem)/2+2rem))]" aria-label="Open accessibility controls">
           <WheelchairIcon className='size-8' name="accessibility" />
         </Button>
       </PopoverTrigger>
