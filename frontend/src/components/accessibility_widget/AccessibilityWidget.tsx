@@ -3,7 +3,7 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from '@/components/ui/popover'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@radix-ui/react-label'
 import { Button } from '@/components/ui/button'
 
@@ -14,9 +14,6 @@ import {
   PopoverTitle,
   PopoverDescription,
   PopoverControls,
-  ButtonLeft,
-  ButtonMiddle,
-  ButtonRight,
   PopoverControlFontSize,
   PopoverControlContrast,
   PopoverControlContrastAction,
@@ -40,7 +37,7 @@ export function AccessibilityWidget() {
       <PopoverContent
         side="top"
         align="end"
-        className="w-[min(90vw,28rem)] max-h-[85dvh] overflow-y-auto rounded-3xl border-2 border-foreground p-6">
+        className="w-[min(90vw,28rem)] max-h-[85dvh] overflow-y-auto rounded-3xl border-2 border-foreground p-[min(1.5rem,24px)]">
         <PopoverContainer>
           <PopoverHeader>
             <ContainerHeaderTitle>
@@ -56,53 +53,39 @@ export function AccessibilityWidget() {
             <PopoverControlFontSize>
               <PopoverControlTitle>FONT SIZE</PopoverControlTitle>
               <PopoverControlFontSizeAction>
-                <ButtonLeft>
-                  <Button variant="outline" className='flex-nowrap px-5'>
-                    A
-                    <PlusIcon name="plus" size={24} />
-                  </Button>
-                </ButtonLeft>
-
-
-                <ButtonMiddle>
-                  <Button className='w-full'>
-                    DEFAULT
-                  </Button>
-                </ButtonMiddle>
-
-                <ButtonRight>
-                  <Button variant="outline" className='flex-nowrap px-5'>
-                    A
-                    <MinusIcon name="minus" size={24} />
-                  </Button>
-                </ButtonRight>
-
+                <Button variant="outline" className="flex-nowrap px-2" aria-label="Increase font size">
+                  A
+                  <PlusIcon aria-hidden="true" size={24} />
+                </Button>
+                <Button className="px-2" aria-label="Default font size">
+                  DEFAULT
+                </Button>
+                <Button variant="outline" className="flex-nowrap px-2" aria-label="Decrease font size">
+                  A
+                  <MinusIcon aria-hidden="true" size={24} />
+                </Button>
               </PopoverControlFontSizeAction>
             </PopoverControlFontSize>
 
             <PopoverControlContrast>
               <PopoverControlTitle>CONTRAST</PopoverControlTitle>
-              <PopoverControlContrastAction>
-                <RadioGroup className=' w-full flex justify-between' defaultValue="default">
-                  <ControlContrastActionContainer>
-                    <ContainerSymbol>
-                      <TextAaIcon size={44} />
-                    </ContainerSymbol>
-                    <Label className='text-lg font-bold' htmlFor="default">Default</Label>
-                    <RadioGroupItem value="default" id="default" />
-                  </ControlContrastActionContainer>
+              <PopoverControlContrastAction defaultValue="default" aria-label="Contrast">
+                <ControlContrastActionContainer>
+                  <ContainerSymbol>
+                    <TextAaIcon size={44} />
+                  </ContainerSymbol>
+                  <Label className='text-lg font-bold' htmlFor="default">Default</Label>
+                  <RadioGroupItem value="default" id="default" />
+                </ControlContrastActionContainer>
 
-
-                  <ControlContrastActionContainer>
-                    <ContainerSymbol>
-                      <TextAaIcon size={44} />
-                    </ContainerSymbol>
-                    <Label className='text-lg font-medium' htmlFor="high">High contrast</Label>
-                    <RadioGroupItem value="high" id="high" />
-                  </ControlContrastActionContainer>
-                </RadioGroup>
+                <ControlContrastActionContainer>
+                  <ContainerSymbol>
+                    <TextAaIcon size={44} />
+                  </ContainerSymbol>
+                  <Label className='text-lg font-medium' htmlFor="high">High contrast</Label>
+                  <RadioGroupItem value="high" id="high" />
+                </ControlContrastActionContainer>
               </PopoverControlContrastAction>
-
             </PopoverControlContrast>
           </PopoverControls>
         </PopoverContainer>

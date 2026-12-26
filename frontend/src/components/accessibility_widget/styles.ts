@@ -1,9 +1,10 @@
 import styled from "styled-components";
-
+import { RadioGroup } from "@/components/ui/radio-group";
 
 export const PopoverContainer = styled.div`
   width: 100%;
   min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -35,6 +36,7 @@ export const PopoverDescription = styled.p`
 `;
 
 export const PopoverControls = styled.div`
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -55,27 +57,13 @@ export const PopoverControlTitle = styled.h4`
 `;
 
 export const PopoverControlFontSizeAction = styled.div`
-  min-width: 0;
-  max-width: 100%;
-  
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: .5rem;
-`;
 
-export const ButtonLeft = styled.div`
-margin-right: 0;
-flex: 1;
-`;
-
-export const ButtonMiddle = styled.div`
-margin: 0;
-background-color: ${props => props.theme.colors.muted};
-flex: 2;
-`;
-
-export const ButtonRight = styled.div`
-width: fit-content;
-flex: 1;
+  @container (min-width: 20rem) {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
 `;
 
 export const PopoverControlContrast = styled.div`
@@ -84,27 +72,29 @@ export const PopoverControlContrast = styled.div`
     gap: 1rem;
 `;
 
-export const PopoverControlContrastAction = styled.div`
+export const PopoverControlContrastAction = styled(RadioGroup)`
+  grid-template-columns: minmax(0, 1fr);
 
-display: flex;
-
-`
+  @container (min-width: 20rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+`;
 
 export const ControlContrastActionContainer = styled.div`
-min-width: 9rem;
-max-width: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  text-align: center;
+  padding: min(1rem, 16px);
+  border: 2px solid ${props => props.theme.colors.foreground};
+  border-radius: .5rem;
 
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: .5rem;
+  & > button {
+    margin-top: auto;
+  }
+`;
 
-padding: 1rem;
-
-border: 2px solid ${props => props.theme.colors.foreground};
-
-border-radius: .5rem;
-`
 export const ContainerSymbol = styled.div`
 background-color: ${props => props.theme.colors.muted};
 
