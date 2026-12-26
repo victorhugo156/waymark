@@ -36,8 +36,8 @@ export function AccessibilityWidget() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button aria-label="Open accessibility controls">
-          <WheelchairIcon name="accessibility" />
+        <Button className="fixed bottom-10 right-5 z-50 size-18 rounded-full p-0 md:right-8 lg:right-12 xl:right-95" aria-label="Open accessibility controls">
+          <WheelchairIcon className='size-8' name="accessibility" />
         </Button>
       </PopoverTrigger>
 
@@ -107,11 +107,11 @@ export function AccessibilityWidget() {
 
               <PopoverSwitchContainer>
                 <SwitchTitleContainer>
-                  <SwitchTitle htmlFor="text-spacing">Underline Links</SwitchTitle>
+                  <SwitchTitle htmlFor="underline">Underline Links</SwitchTitle>
                   <Description>Make clickable text easier to identify.</Description>
                 </SwitchTitleContainer>
 
-                <Switch id="text-spacing" />
+                <Switch id="underline" />
               </PopoverSwitchContainer>
             </PopoverSwitchControls>
           </PopoverControls>
