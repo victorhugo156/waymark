@@ -116,6 +116,40 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+.high-contrast {
+    --background: #FFFFFF;
+    --foreground: #000000;
+    --card: #FFFFFF;
+    --card-foreground: #000000;
+    --popover: #FFFFFF;
+    --popover-foreground: #000000;
+    --primary: #F5C400;
+    --primary-foreground: #000000;
+    --secondary: #145C3C;
+    --secondary-foreground: #FFFFFF;
+    --muted: #F3F3F3;
+    --muted-foreground: #2F3842;
+    --accent: #8A3B14;
+    --accent-foreground: #FFFFFF;
+    --destructive: #7A1810;
+    --border: #595959;
+    --input: #595959;
+    --ring: #000000;
+    --chart-1: #595959;
+    --chart-2: #2F3842;
+    --chart-3: #145C3C;
+    --chart-4: #8A3B14;
+    --chart-5: #000000;
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #000000;
+    --sidebar-primary: #145C3C;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F3F3F3;
+    --sidebar-accent-foreground: #000000;
+    --sidebar-border: #595959;
+    --sidebar-ring: #000000;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

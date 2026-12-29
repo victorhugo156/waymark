@@ -24,7 +24,7 @@ export const defaultTheme = {
     green: '#1F6B4A',
     rust: '#C45C26',
     red: '#B42318',
-    asphalt: '##C8CDD2',
+    asphalt: '#C8CDD2',
     fog: '#F3F3F3',
   },
   fonts: {
@@ -66,6 +66,6 @@ export const defaultTheme = {
     xl: '48px',
     display: '64px',
   },
-} as const
+}
 
 export type DefaultTheme = typeof defaultTheme

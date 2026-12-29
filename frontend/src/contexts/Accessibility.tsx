@@ -5,6 +5,7 @@ interface Preferences{
   increaseFontScale: ()=> void
   decreaseFontScale: ()=> void
   resetFontScale: ()=> void
+  contrastMode: ContrastMode
   changeContrastMode: (mode: ContrastMode)=> void
 }
 
@@ -65,12 +66,14 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
     const scale = `${scaleString}%`
 
+    document.documentElement.style.fontSize = scale
+
 }, [fontScale])
 
 
 
   return(
-    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale, changeContrastMode}}>
+    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale, changeContrastMode, contrastMode}}>
       {children}
     </AccessibilityPreferencesContext.Provider>
   )

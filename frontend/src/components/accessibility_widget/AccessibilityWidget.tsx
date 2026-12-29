@@ -36,7 +36,16 @@ import { WheelchairIcon, XIcon, PlusIcon, MinusIcon, TextAaIcon, ArrowClockwiseI
 
 export function AccessibilityWidget() {
 
-  const {fontScale, decreaseFontScale, increaseFontScale, resetFontScale} = useContext(AccessibilityPreferencesContext)
+  const {
+    fontScale, 
+    decreaseFontScale, 
+    increaseFontScale, 
+    resetFontScale,
+    changeContrastMode,
+    contrastMode
+  } = useContext(AccessibilityPreferencesContext)
+
+  console.log(contrastMode)
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -80,7 +89,13 @@ export function AccessibilityWidget() {
 
             <PopoverControlContrast>
               <PopoverControlTitle>CONTRAST</PopoverControlTitle>
-              <PopoverControlContrastAction defaultValue="default" aria-label="Contrast">
+              <PopoverControlContrastAction 
+              value={contrastMode} 
+              onValueChange={(value) => {
+                if (value === "default" || value === "high") {
+                  changeContrastMode(value)
+                }
+              }}aria-label="Contrast">
                 <ControlContrastActionContainer>
                   <ContainerSymbol>
                     <TextAaIcon size={44} />
