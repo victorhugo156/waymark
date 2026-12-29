@@ -5,11 +5,14 @@ interface Preferences{
   increaseFontScale: ()=> void
   decreaseFontScale: ()=> void
   resetFontScale: ()=> void
+  changeContrastMode: (mode: ContrastMode)=> void
 }
 
 interface userPreferences{
   children: ReactNode
 }
+
+type ContrastMode = "default" | "high" 
 
 
 
@@ -18,45 +21,41 @@ export const AccessibilityPreferencesContext = createContext({} as Preferences)
 export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
   const [fontScale, setFontScale] = useState(100)
+  const [contrastMode, setContrastMode] = useState<ContrastMode>("default")
 
   function increaseFontScale(){
-
     const maxScaling = 200;
-
     const scale = 25
-
     setFontScale((prev)=>{
       const nextScale = prev + scale
 
-      
     if(nextScale >= maxScaling){
-      return maxScaling
+      return maxScaling 
     }
-
     return nextScale
     })
   }
 
   function decreaseFontScale(){
-
     const minScaling = 100;
-
     const scale = 25
 
     setFontScale((prev)=>{
       const nextScale = prev - scale
 
-      
     if(nextScale <= minScaling){
       return minScaling
     }
-
-
     return nextScale
     })
   }
+
   function resetFontScale(){
     setFontScale(100)
+  }
+
+  function changeContrastMode(mode: ContrastMode){
+    setContrastMode(mode)
   }
 
 
@@ -66,14 +65,12 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
     const scale = `${scaleString}%`
 
-    console.log(document.documentElement.style.fontSize = scale)
-
 }, [fontScale])
 
 
 
   return(
-    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale}}>
+    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale, changeContrastMode}}>
       {children}
     </AccessibilityPreferencesContext.Provider>
   )

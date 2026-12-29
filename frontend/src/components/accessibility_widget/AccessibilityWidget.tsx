@@ -64,14 +64,14 @@ export function AccessibilityWidget() {
             <PopoverControlFontSize>
               <PopoverControlTitle>FONT SIZE</PopoverControlTitle>
               <PopoverControlFontSizeAction>
-                <Button onClick={increaseFontScale} variant="outline" className="flex-nowrap px-2" aria-label="Increase font size">
+                <Button onClick={increaseFontScale} disabled={fontScale === 200} variant="outline" className="flex-nowrap px-2" aria-label="Increase font size">
                   A
                   <PlusIcon aria-hidden="true" size={24} />
                 </Button>
                 <Button onClick={resetFontScale} className="px-2" aria-label="Default font size">
                   DEFAULT
                 </Button>
-                <Button onClick={decreaseFontScale} variant="outline" className="flex-nowrap px-2" aria-label="Decrease font size">
+                <Button onClick={decreaseFontScale} disabled={fontScale === 100} variant="outline" className="flex-nowrap px-2" aria-label="Decrease font size">
                   A
                   <MinusIcon aria-hidden="true" size={24} />
                 </Button>
