@@ -69,6 +69,11 @@ html.increased-text-spacing p {
     text-decoration: none;
   }
 
+  html.underline-links a {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
   button {
     font-family: inherit;
     font-size: inherit;

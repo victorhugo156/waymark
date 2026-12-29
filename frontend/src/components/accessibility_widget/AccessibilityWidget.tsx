@@ -47,6 +47,7 @@ export function AccessibilityWidget() {
     changeTextSpacing,
     underlineLinks,
     changeUnderlineLinks,
+    resetAccessibility,
   } = useContext(AccessibilityPreferencesContext)
 
   return (
@@ -138,7 +139,7 @@ export function AccessibilityWidget() {
             </PopoverSwitchControls>
           </PopoverControls>
 
-          <Button variant="default" className="w-full gap-3 bg-foreground text-background">
+          <Button onClick={resetAccessibility} variant="default" className="w-full gap-3 bg-foreground text-background">
             <ArrowClockwiseIcon name="reset" />
             Reset accessibility settings
           </Button>
