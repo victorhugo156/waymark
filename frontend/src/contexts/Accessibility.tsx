@@ -67,7 +67,7 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
   }
 
   function changeTextSpacing(enabled: boolean){
-    console.log(enabled)
+
     setTextSpacing(enabled)
   }
 
@@ -121,16 +121,6 @@ useEffect(() => {
     document.documentElement.classList.remove('underline-links')
   }
 }, [underlineLinks])
-
-useEffect(() => {
-  document.documentElement.classList.toggle(
-    'text-spacing-contrast-font-scale',
-    textSpacing === true && contrastMode === 'high' && fontScale === 100
-  )
-  return () => {
-    document.documentElement.classList.remove('underline-links')
-  }
-}, [textSpacing, contrastMode, fontScale])
 
   return(
     <AccessibilityPreferencesContext.Provider value={{
