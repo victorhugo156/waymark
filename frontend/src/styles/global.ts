@@ -31,6 +31,24 @@ export const GlobalStyle = createGlobalStyle`
     margin: 0;
   }
 
+  html.increased-text-spacing body {
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+html.increased-text-spacing :is(
+  h1, h2, h3, h4, h5, h6,
+  p, a, button, label, input, textarea
+) {
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+html.increased-text-spacing p {
+  margin-block-end: 2em;
+}
+
   h1,
   h2,
   h3,

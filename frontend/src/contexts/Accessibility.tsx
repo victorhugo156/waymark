@@ -9,6 +9,8 @@ interface Preferences{
   changeContrastMode: (mode: ContrastMode)=> void
   textSpacing: boolean
   changeTextSpacing: (spacing: boolean)=> void
+  underlineLinks: boolean
+  changeUnderlineLinks: (links: boolean)=> void
 }
 
 interface userPreferences{
@@ -26,6 +28,7 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
   const [fontScale, setFontScale] = useState(100)
   const [contrastMode, setContrastMode] = useState<ContrastMode>("default")
   const [textSpacing, setTextSpacing] = useState(false)
+  const [underlineLinks, setUnderlineLinks] = useState(false)
 
   function increaseFontScale(){
     const maxScaling = 200;
@@ -98,6 +101,17 @@ useEffect(() => {
   }
 }, [textSpacing])
 
+useEffect(() => {
+  document.documentElement.classList.toggle(
+    'underline-links',
+    underlineLinks === true
+  )
+  console.log(underlineLinks)
+  return () => {
+    document.documentElement.classList.remove('underline-links')
+  }
+}, [underlineLinks])
+
   return(
     <AccessibilityPreferencesContext.Provider value={{
       fontScale, 
@@ -108,6 +122,8 @@ useEffect(() => {
       contrastMode, 
       textSpacing, 
       changeTextSpacing,
+      underlineLinks,
+      changeUnderlineLinks,
       }}>
       {children}
     </AccessibilityPreferencesContext.Provider>

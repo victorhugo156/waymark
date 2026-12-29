@@ -45,6 +45,8 @@ export function AccessibilityWidget() {
     contrastMode,
     textSpacing,
     changeTextSpacing,
+    underlineLinks,
+    changeUnderlineLinks,
   } = useContext(AccessibilityPreferencesContext)
 
   return (
@@ -131,7 +133,7 @@ export function AccessibilityWidget() {
                   <Description>Make clickable text easier to identify.</Description>
                 </SwitchTitleContainer>
 
-                <Switch id="underline"/>
+                <Switch id="underline" checked={underlineLinks} onCheckedChange={changeUnderlineLinks} />
               </PopoverSwitchContainer>
             </PopoverSwitchControls>
           </PopoverControls>
