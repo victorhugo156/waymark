@@ -9,7 +9,6 @@ interface Preferences{
   changeContrastMode: (mode: ContrastMode)=> void
   textSpacing: boolean
   changeTextSpacing: (spacing: boolean)=> void
-  resetTextSpacing: ()=> void
 }
 
 interface userPreferences{
@@ -68,9 +67,6 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
     setTextSpacing(enabled)
   }
 
-  function resetTextSpacing(){
-    setTextSpacing(false)
-  }
 
 
   useEffect(() => {
@@ -91,7 +87,16 @@ useEffect(() => {
   }
 }, [contrastMode])
 
-
+useEffect(() => {
+  document.documentElement.classList.toggle(
+    'increased-text-spacing',
+    textSpacing === true
+  )
+  console.log(textSpacing)
+  return () => {
+    document.documentElement.classList.remove('increased-text-spacing')
+  }
+}, [textSpacing])
 
   return(
     <AccessibilityPreferencesContext.Provider value={{
@@ -102,8 +107,7 @@ useEffect(() => {
       changeContrastMode, 
       contrastMode, 
       textSpacing, 
-      changeTextSpacing, 
-      resetTextSpacing
+      changeTextSpacing,
       }}>
       {children}
     </AccessibilityPreferencesContext.Provider>

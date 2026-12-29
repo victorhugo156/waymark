@@ -45,7 +45,6 @@ export function AccessibilityWidget() {
     contrastMode,
     textSpacing,
     changeTextSpacing,
-    resetTextSpacing
   } = useContext(AccessibilityPreferencesContext)
 
   return (
