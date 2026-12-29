@@ -7,6 +7,9 @@ interface Preferences{
   resetFontScale: ()=> void
   contrastMode: ContrastMode
   changeContrastMode: (mode: ContrastMode)=> void
+  textSpacing: boolean
+  changeTextSpacing: (spacing: boolean)=> void
+  resetTextSpacing: ()=> void
 }
 
 interface userPreferences{
@@ -23,6 +26,7 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
   const [fontScale, setFontScale] = useState(100)
   const [contrastMode, setContrastMode] = useState<ContrastMode>("default")
+  const [textSpacing, setTextSpacing] = useState(false)
 
   function increaseFontScale(){
     const maxScaling = 200;
@@ -59,23 +63,48 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
     setContrastMode(mode)
   }
 
+  function changeTextSpacing(enabled: boolean){
+    console.log(enabled)
+    setTextSpacing(enabled)
+  }
+
+  function resetTextSpacing(){
+    setTextSpacing(false)
+  }
+
 
   useEffect(() => {
     const scaleString = String(fontScale)
     const scale = `${scaleString}%`
     document.documentElement.style.fontSize = scale
 
-    document.documentElement.classList.toggle(
-      "high-contrast",
-      contrastMode === "high"
-    )
+}, [fontScale])
 
-}, [fontScale, contrastMode])
+useEffect(() => {
+  document.documentElement.classList.toggle(
+    'high-contrast',
+    contrastMode === 'high'
+  )
+
+  return () => {
+    document.documentElement.classList.remove('high-contrast')
+  }
+}, [contrastMode])
 
 
 
   return(
-    <AccessibilityPreferencesContext.Provider value={{fontScale, increaseFontScale, decreaseFontScale, resetFontScale, changeContrastMode, contrastMode}}>
+    <AccessibilityPreferencesContext.Provider value={{
+      fontScale, 
+      increaseFontScale, 
+      decreaseFontScale, 
+      resetFontScale, 
+      changeContrastMode, 
+      contrastMode, 
+      textSpacing, 
+      changeTextSpacing, 
+      resetTextSpacing
+      }}>
       {children}
     </AccessibilityPreferencesContext.Provider>
   )

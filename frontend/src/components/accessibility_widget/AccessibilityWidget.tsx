@@ -42,10 +42,12 @@ export function AccessibilityWidget() {
     increaseFontScale, 
     resetFontScale,
     changeContrastMode,
-    contrastMode
+    contrastMode,
+    textSpacing,
+    changeTextSpacing,
+    resetTextSpacing
   } = useContext(AccessibilityPreferencesContext)
 
-  console.log(contrastMode)
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -121,7 +123,7 @@ export function AccessibilityWidget() {
                   <Description>Increase spacing for easier reading.</Description>
                 </SwitchTitleContainer>
 
-                <Switch id="text-spacing" />
+                <Switch id="text-spacing" checked={textSpacing} onCheckedChange={changeTextSpacing} />
               </PopoverSwitchContainer>
 
               <PopoverSwitchContainer>
@@ -130,7 +132,7 @@ export function AccessibilityWidget() {
                   <Description>Make clickable text easier to identify.</Description>
                 </SwitchTitleContainer>
 
-                <Switch id="underline" />
+                <Switch id="underline"/>
               </PopoverSwitchContainer>
             </PopoverSwitchControls>
           </PopoverControls>
