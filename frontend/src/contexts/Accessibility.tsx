@@ -61,14 +61,16 @@ export function AccessibilityPreferencesProvider({ children }: userPreferences){
 
 
   useEffect(() => {
-
     const scaleString = String(fontScale)
-
     const scale = `${scaleString}%`
-
     document.documentElement.style.fontSize = scale
 
-}, [fontScale])
+    document.documentElement.classList.toggle(
+      "high-contrast",
+      contrastMode === "high"
+    )
+
+}, [fontScale, contrastMode])
 
 
 
