@@ -4,6 +4,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
+  PopoverCloseButton,
 } from '@/components/ui/popover'
 import { RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@radix-ui/react-label'
@@ -66,9 +67,11 @@ export function AccessibilityWidget() {
           <PopoverHeader>
             <ContainerHeaderTitle>
               <PopoverTitle>Accessibility controls</PopoverTitle>
-              <Button variant="outline" size="icon">
-                <XIcon name="close" />
-              </Button>
+
+              <PopoverCloseButton>
+                <XIcon aria-hidden="true" size={24} />
+              </PopoverCloseButton>
+ 
             </ContainerHeaderTitle>
             <PopoverDescription>Adjust the accessibility settings to your needs.</PopoverDescription>
           </PopoverHeader>
